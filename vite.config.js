@@ -207,9 +207,21 @@ export default defineConfig({
   build: {
     rollupOptions: {
       output: {
-        manualChunks: {
-          'react-vendor': ['react', 'react-dom'],
-          'motion-vendor': ['gsap', 'lenis'],
+        manualChunks(id) {
+          if (
+            id.includes('node_modules/react-dom') ||
+            id.includes('node_modules/react/') ||
+            id.includes('node_modules/scheduler')
+          ) {
+            return 'react-vendor';
+          }
+          if (
+            id.includes('node_modules/gsap') ||
+            id.includes('node_modules/lenis')
+          ) {
+            return 'motion-vendor';
+          }
+          return undefined;
         },
       },
     },

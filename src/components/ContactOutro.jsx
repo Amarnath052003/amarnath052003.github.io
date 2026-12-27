@@ -388,9 +388,14 @@ export default function ContactOutro({
               <div className="contact__media-frame contact-media-reveal">
                 <img
                   src={illustration.src}
+                  srcSet="/assets/contact-character-640w.webp 640w, /assets/contact-character.webp 1200w"
+                  sizes="(max-width: 960px) 100vw, 45vw"
                   alt={illustration.alt}
+                  width={1200}
+                  height={800}
                   className="contact__image"
                   loading="lazy"
+                  decoding="async"
                 />
               </div>
             </div>

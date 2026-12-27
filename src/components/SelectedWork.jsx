@@ -276,6 +276,8 @@ export default function SelectedWork({ reducedMotion, onNavigate }) {
                 >
                   <img
                     src={project.image}
+                    srcSet={project.imageSrcSet}
+                    sizes={project.imageSizes}
                     alt={project.alt}
                     width={project.width}
                     height={project.height}

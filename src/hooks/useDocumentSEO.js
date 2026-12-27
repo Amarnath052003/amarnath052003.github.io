@@ -90,5 +90,14 @@ export function useDocumentSEO(pathname) {
       document.head.appendChild(scriptEl);
     }
     scriptEl.textContent = JSON.stringify(jsonLd);
+
+    if (seo.path === '/projects/infera' && !document.getElementById('infera-rubik-font')) {
+      const rubikLink = document.createElement('link');
+      rubikLink.id = 'infera-rubik-font';
+      rubikLink.rel = 'stylesheet';
+      rubikLink.href =
+        'https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600&display=swap';
+      document.head.appendChild(rubikLink);
+    }
   }, [pathname]);
 }

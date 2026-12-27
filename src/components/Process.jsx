@@ -214,8 +214,11 @@ export default function Process({ reducedMotion }) {
                         <img
                           src={stage.illustration.src}
                           alt={stage.illustration.alt}
+                          width={600}
+                          height={600}
                           className="process-panel__image"
                           loading="lazy"
+                          decoding="async"
                         />
                       ) : (
                         <div

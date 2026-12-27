@@ -27,8 +27,11 @@ function ToolItem({ item }) {
           <img
             src={item.logoSrc}
             alt=""
+            width={38}
+            height={38}
             className="toolkit-item__logo"
             loading="lazy"
+            decoding="async"
             onError={() => setLogoFailed(true)}
           />
         </span>

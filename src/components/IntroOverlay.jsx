@@ -136,7 +136,11 @@ export default function IntroOverlay({ onRevealStart, onComplete }) {
     >
       <img
         src="/assets/scene-start.webp"
+        srcSet="/assets/scene-start-960w.webp 960w, /assets/scene-start.webp 1672w"
+        sizes="100vw"
         alt=""
+        width={1672}
+        height={941}
         className={`stage-media intro-overlay__layer intro-overlay__poster ${
           videoReady ? 'intro-overlay__poster--hidden' : ''
         }`}

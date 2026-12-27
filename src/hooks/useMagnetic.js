@@ -23,23 +23,34 @@ export function useMagnetic(ref, { strength = 0.22, disabled = false } = {}) {
       ease: 'power3.out',
     });
 
+    let cachedRect = null;
+
+    const handlePointerEnter = () => {
+      cachedRect = el.getBoundingClientRect();
+    };
+
     const handlePointerMove = (event) => {
-      const rect = el.getBoundingClientRect();
-      const relX = event.clientX - (rect.left + rect.width / 2);
-      const relY = event.clientY - (rect.top + rect.height / 2);
+      if (!cachedRect) {
+        cachedRect = el.getBoundingClientRect();
+      }
+      const relX = event.clientX - (cachedRect.left + cachedRect.width / 2);
+      const relY = event.clientY - (cachedRect.top + cachedRect.height / 2);
       xTo(relX * strength);
       yTo(relY * strength);
     };
 
     const handlePointerLeave = () => {
+      cachedRect = null;
       xTo(0);
       yTo(0);
     };
 
+    el.addEventListener('pointerenter', handlePointerEnter);
     el.addEventListener('pointermove', handlePointerMove);
     el.addEventListener('pointerleave', handlePointerLeave);
 
     return () => {
+      el.removeEventListener('pointerenter', handlePointerEnter);
       el.removeEventListener('pointermove', handlePointerMove);
       el.removeEventListener('pointerleave', handlePointerLeave);
       gsap.set(el, { clearProps: 'x,y' });

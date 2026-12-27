@@ -112,9 +112,14 @@ export default function About({ reducedMotion }) {
                 {illustration.src ? (
                   <img
                     src={illustration.src}
+                    srcSet="/assets/about-character-640w.webp 640w, /assets/about-character.webp 1200w"
+                    sizes="(max-width: 960px) 100vw, 45vw"
                     alt={illustration.alt}
+                    width={1200}
+                    height={1200}
                     className="about__image"
                     loading="lazy"
+                    decoding="async"
                   />
                 ) : (
                   <div

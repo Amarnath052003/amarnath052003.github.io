@@ -136,10 +136,19 @@ export default function Hero({ readyToReveal, reducedMotion }) {
 
     const TOP_REVEAL_OFFSET = 24;
     const DIRECTION_THRESHOLD = 10;
+    const inPageItems = NAV_ITEMS.filter((item) => !item.external);
     let lastScrollY = window.scrollY;
     let accumulatedDelta = 0;
+    let rafId = null;
+
+    const darkEls = DARK_SECTION_SELECTORS.map((s) => document.querySelector(s));
+    const navSectionEls = inPageItems.map((item) => ({
+      href: item.href,
+      el: document.querySelector(item.href),
+    }));
 
     const syncNavigationState = () => {
+      rafId = null;
       const currentScrollY = Math.max(0, window.scrollY);
       const delta = currentScrollY - lastScrollY;
       lastScrollY = currentScrollY;
@@ -163,13 +172,10 @@ export default function Hero({ readyToReveal, reducedMotion }) {
         }
       }
 
-      const headerRect = headerRef.current?.getBoundingClientRect();
-      const navProbeY = headerRect
-        ? Math.max(0, headerRect.top) + headerRect.height * 0.5
-        : 40;
+      const headerHeight = headerRef.current?.offsetHeight || 80;
+      const navProbeY = headerHeight * 0.5;
 
-      const isOverDarkSection = DARK_SECTION_SELECTORS.some((selector) => {
-        const el = document.querySelector(selector);
+      const isOverDarkSection = darkEls.some((el) => {
         if (!el) return false;
         const rect = el.getBoundingClientRect();
         return rect.top <= navProbeY && rect.bottom > navProbeY;
@@ -178,19 +184,17 @@ export default function Hero({ readyToReveal, reducedMotion }) {
       setNavTheme(isOverDarkSection ? 'dark' : 'light');
 
       const sectionProbeY = window.innerHeight * 0.42;
-      const inPageItems = NAV_ITEMS.filter((item) => !item.external);
       let nextActive = inPageItems[0].href;
 
       if (
-        window.innerHeight + window.scrollY >=
+        window.innerHeight + currentScrollY >=
         document.documentElement.scrollHeight - 4
       ) {
         nextActive = inPageItems[inPageItems.length - 1].href;
       } else {
-        for (const item of inPageItems) {
-          const section = document.querySelector(item.href);
-          if (!section) continue;
-          const rect = section.getBoundingClientRect();
+        for (const item of navSectionEls) {
+          if (!item.el) continue;
+          const rect = item.el.getBoundingClientRect();
           if (rect.top <= sectionProbeY) {
             nextActive = item.href;
           }
@@ -200,16 +204,22 @@ export default function Hero({ readyToReveal, reducedMotion }) {
       setActiveHref(nextActive);
     };
 
+    const scheduleSync = () => {
+      if (rafId !== null) return;
+      rafId = requestAnimationFrame(syncNavigationState);
+    };
+
     syncNavigationState();
 
-    window.addEventListener('scroll', syncNavigationState, { passive: true });
-    window.addEventListener('resize', syncNavigationState, { passive: true });
-    ScrollTrigger.addEventListener('refresh', syncNavigationState);
+    window.addEventListener('scroll', scheduleSync, { passive: true });
+    window.addEventListener('resize', scheduleSync, { passive: true });
+    ScrollTrigger.addEventListener('refresh', scheduleSync);
 
     return () => {
-      window.removeEventListener('scroll', syncNavigationState);
-      window.removeEventListener('resize', syncNavigationState);
-      ScrollTrigger.removeEventListener('refresh', syncNavigationState);
+      if (rafId !== null) cancelAnimationFrame(rafId);
+      window.removeEventListener('scroll', scheduleSync);
+      window.removeEventListener('resize', scheduleSync);
+      ScrollTrigger.removeEventListener('refresh', scheduleSync);
     };
   }, [readyToReveal]);
 
@@ -219,33 +229,42 @@ export default function Hero({ readyToReveal, reducedMotion }) {
     const indicatorEl = indicatorRef.current;
     if (!listEl || !indicatorEl) return;
 
+    let rafId = null;
+
     const updateIndicator = (instant = false) => {
-      const activeLink = listEl.querySelector(`a[href="${activeHref}"]`);
-      if (!activeLink) return;
+      if (rafId !== null) cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(() => {
+        rafId = null;
+        const activeLink = listEl.querySelector(`a[href="${activeHref}"]`);
+        if (!activeLink) return;
 
-      const listRect = listEl.getBoundingClientRect();
-      const linkRect = activeLink.getBoundingClientRect();
-      const x = linkRect.left - listRect.left;
-      const width = linkRect.width;
+        const listRect = listEl.getBoundingClientRect();
+        const linkRect = activeLink.getBoundingClientRect();
+        const x = linkRect.left - listRect.left;
+        const width = linkRect.width;
 
-      if (instant || reducedMotion) {
-        gsap.set(indicatorEl, { x, width, opacity: 1 });
-      } else {
-        gsap.to(indicatorEl, {
-          x,
-          width,
-          opacity: 1,
-          duration: 0.45,
-          ease: 'power3.out',
-        });
-      }
+        if (instant || reducedMotion) {
+          gsap.set(indicatorEl, { x, width, opacity: 1 });
+        } else {
+          gsap.to(indicatorEl, {
+            x,
+            width,
+            opacity: 1,
+            duration: 0.45,
+            ease: 'power3.out',
+          });
+        }
+      });
     };
 
     updateIndicator(false);
 
     const handleResize = () => updateIndicator(true);
-    window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
+    window.addEventListener('resize', handleResize, { passive: true });
+    return () => {
+      if (rafId !== null) cancelAnimationFrame(rafId);
+      window.removeEventListener('resize', handleResize);
+    };
   }, [activeHref, readyToReveal, reducedMotion]);
 
   // Mobile menu scroll lock, Escape handling, focus management, and breakpoint cleanup
@@ -332,9 +351,14 @@ export default function Hero({ readyToReveal, reducedMotion }) {
       <div className="hero__background" aria-hidden="true">
         <img
           src="/assets/scene-end.webp"
+          srcSet="/assets/scene-end-960w.webp 960w, /assets/scene-end.webp 1670w"
+          sizes="100vw"
           alt=""
+          width={1670}
+          height={942}
           className="stage-media"
           fetchPriority="high"
+          decoding="async"
           draggable="false"
         />
       </div>

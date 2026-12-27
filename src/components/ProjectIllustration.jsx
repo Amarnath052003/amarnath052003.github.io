@@ -50,6 +50,11 @@ export default function ProjectIllustration({
 
   if (!src || failed) return null;
 
+  const experienceSrcSet =
+    src === '/assets/illustrations/experience-character.webp'
+      ? '/assets/illustrations/experience-character-640w.webp 640w, /assets/illustrations/experience-character.webp 1200w'
+      : undefined;
+
   return (
     <div
       ref={wrapRef}
@@ -57,9 +62,14 @@ export default function ProjectIllustration({
     >
       <img
         src={src}
+        srcSet={experienceSrcSet}
+        sizes={experienceSrcSet ? '(max-width: 960px) 100vw, 45vw' : undefined}
         alt={alt}
+        width={1200}
+        height={800}
         className="project-illustration__img"
         loading={eager ? 'eager' : 'lazy'}
+        decoding="async"
         draggable="false"
         onError={() => setFailed(true)}
       />

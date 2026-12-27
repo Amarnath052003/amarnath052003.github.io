@@ -72,14 +72,14 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Rubik:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
       rel="stylesheet"
       media="print"
       onload="this.media='all'"
     />
     <noscript>
       <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Rubik:wght@400;500;600&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
         rel="stylesheet"
       />
     </noscript>
@@ -94,7 +94,14 @@
           link.rel = 'preload';
           link.as = 'image';
           link.fetchPriority = 'high';
-          link.href = !reduced && !played ? '/assets/scene-start.webp' : '/assets/scene-end.webp';
+          link.imageSizes = '100vw';
+          if (!reduced && !played) {
+            link.href = '/assets/scene-start.webp';
+            link.imageSrcset = '/assets/scene-start-960w.webp 960w, /assets/scene-start.webp 1672w';
+          } else {
+            link.href = '/assets/scene-end.webp';
+            link.imageSrcset = '/assets/scene-end-960w.webp 960w, /assets/scene-end.webp 1670w';
+          }
           document.head.appendChild(link);
         } catch (e) {}
       })();
