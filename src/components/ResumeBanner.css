@@ -1,0 +1,119 @@
+.resume-banner {
+  position: relative;
+  background-color: #0b0b0b;
+  color: #ffffff;
+  padding: clamp(3.75rem, 7vw, 5.75rem) clamp(1.5rem, 4.5vw, 4.5rem);
+}
+
+.resume-banner__container {
+  max-width: 1480px;
+  margin: 0 auto;
+}
+
+.resume-banner__grid {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(2rem, 4vw, 3.5rem);
+}
+
+.resume-banner__copy {
+  max-width: 680px;
+}
+
+.resume-banner__eyebrow {
+  margin: 0 0 0.65rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.64);
+}
+
+.resume-banner__mask {
+  margin-bottom: 0.85rem;
+}
+
+.resume-banner__heading {
+  margin: 0;
+  font-size: clamp(2.125rem, 4.2vw, 3.75rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.04em;
+  color: #ffffff;
+}
+
+.resume-banner__description {
+  margin: 0;
+  max-width: 48ch;
+  font-size: clamp(1rem, 1.1vw, 1.125rem);
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.76);
+}
+
+.resume-banner__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+}
+
+.resume-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 52px;
+  padding: 0.95rem 2rem;
+  border-radius: 9999px;
+  font-size: clamp(0.9375rem, 1.05vw, 1.0625rem);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    background-color 0.22s ease,
+    color 0.22s ease,
+    border-color 0.22s ease;
+}
+
+.resume-btn--primary {
+  background-color: #ffffff;
+  color: #0b0b0b;
+  border: 1px solid #ffffff;
+}
+
+.resume-btn--primary:hover {
+  background-color: rgba(255, 255, 255, 0.88);
+}
+
+.resume-btn--secondary {
+  background-color: transparent;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.36);
+}
+
+.resume-btn--secondary:hover {
+  border-color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+.resume-btn:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
+}
+
+@media (max-width: 640px) {
+  .resume-banner__actions {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .resume-btn {
+    transition: none;
+  }
+}

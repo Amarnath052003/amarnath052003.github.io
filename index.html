@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Amarnath Anbalagan — UI/UX Designer & Portfolio</title>
+    <meta
+      name="description"
+      content="Explore the portfolio of Amarnath Anbalagan, a UI/UX designer creating thoughtful digital experiences through research, design and creative problem-solving."
+    />
+    <meta name="author" content="Amarnath Anbalagan" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="/" />
+
+    <!-- Favicons & App Icons (supplied via public/assets/branding/) -->
+    <link rel="icon" type="image/svg+xml" href="/assets/branding/favicon.svg" />
+    <link rel="icon" href="/assets/branding/favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="/assets/branding/apple-touch-icon.png" />
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Amarnath Anbalagan — UI/UX Designer & Portfolio" />
+    <meta
+      property="og:description"
+      content="Explore the portfolio of Amarnath Anbalagan, a UI/UX designer creating thoughtful digital experiences through research, design and creative problem-solving."
+    />
+    <meta property="og:image" content="/assets/branding/og-image.png" />
+    <meta property="og:image:width" content="1672" />
+    <meta property="og:image:height" content="941" />
+    <meta property="og:image:alt" content="Amarnath Anbalagan — UI/UX Designer & Portfolio" />
+    <meta property="og:url" content="/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Amarnath Anbalagan" />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Amarnath Anbalagan — UI/UX Designer & Portfolio" />
+    <meta
+      name="twitter:description"
+      content="Explore the portfolio of Amarnath Anbalagan, a UI/UX designer creating thoughtful digital experiences through research, design and creative problem-solving."
+    />
+    <meta name="twitter:image" content="/assets/branding/og-image.png" />
+    <meta name="twitter:image:alt" content="Amarnath Anbalagan — UI/UX Designer & Portfolio" />
+
+    <!-- Structured Data -->
+    <script type="application/ld+json" id="structured-data-jsonld">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Person",
+            "@id": "#person",
+            "name": "Amarnath Anbalagan",
+            "jobTitle": "UI/UX Designer",
+            "sameAs": [
+              "https://www.linkedin.com/in/amarnath-anbalagan/",
+              "https://www.behance.net/amarnatanbalag1",
+              "https://github.com/Amarnath052003"
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "#website",
+            "name": "Amarnath Anbalagan",
+            "description": "Explore the portfolio of Amarnath Anbalagan, a UI/UX designer creating thoughtful digital experiences through research, design and creative problem-solving.",
+            "inLanguage": "en",
+            "author": { "@id": "#person" }
+          }
+        ]
+      }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Rubik:wght@400;500;600&display=swap"
+      rel="stylesheet"
+      media="print"
+      onload="this.media='all'"
+    />
+    <noscript>
+      <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Rubik:wght@400;500;600&display=swap"
+        rel="stylesheet"
+      />
+    </noscript>
+    <script>
+      (function () {
+        try {
+          var isHome = window.location.pathname === '/' || window.location.pathname === '';
+          if (!isHome) return;
+          var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          var played = window.sessionStorage.getItem('amarnath_intro_played') === 'true';
+          var link = document.createElement('link');
+          link.rel = 'preload';
+          link.as = 'image';
+          link.fetchPriority = 'high';
+          link.href = !reduced && !played ? '/assets/scene-start.webp' : '/assets/scene-end.webp';
+          document.head.appendChild(link);
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

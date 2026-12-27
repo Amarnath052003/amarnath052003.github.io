@@ -1,0 +1,32 @@
+# Dependencies & build output
+node_modules/
+dist/
+
+# Local environment & credentials
+.env
+.env.*
+*.pem
+*.key
+*.p12
+.secrets
+
+# Caches & editor/OS files
+.vite/
+.cache/
+*.tsbuildinfo
+*.log
+.DS_Store
+Thumbs.db
+
+# Original unoptimized media backups (optimized .webp and -opt.mp4 assets are tracked)
+public/assets/intro.mp4
+public/assets/outro.mp4
+public/assets/*.png
+public/assets/illustrations/*.png
+public/assets/projects/**/*.png
+public/assets/projects/**/*.jpg
+
+# Always track final branding assets (excluding OS metadata)
+!public/assets/branding/
+!public/assets/branding/**
+public/assets/branding/.DS_Store

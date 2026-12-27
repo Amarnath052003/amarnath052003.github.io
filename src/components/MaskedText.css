@@ -1,0 +1,17 @@
+.text-mask {
+  overflow: hidden;
+  padding-top: 0.08em;
+  padding-bottom: 0.18em;
+  margin-top: -0.08em;
+  margin-bottom: -0.18em;
+}
+
+.text-mask--revealed {
+  overflow: visible;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .text-mask {
+    overflow: visible;
+  }
+}
