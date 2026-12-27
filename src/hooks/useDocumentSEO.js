@@ -45,6 +45,7 @@ function isPreviewEnvironment() {
 export function useDocumentSEO(pathname) {
   useEffect(() => {
     const seo = getRouteSEO(pathname);
+    const socialDescription = seo.socialDescription || seo.description;
     const runtimeBaseUrl =
       SITE_CONFIG.siteUrl ||
       (typeof window !== 'undefined' ? window.location.origin : '');
@@ -64,8 +65,9 @@ export function useDocumentSEO(pathname) {
     upsertLink('canonical', canonicalUrl);
 
     upsertMeta('property', 'og:title', seo.title);
-    upsertMeta('property', 'og:description', seo.description);
+    upsertMeta('property', 'og:description', socialDescription);
     upsertMeta('property', 'og:image', ogImageUrl);
+    upsertMeta('property', 'og:image:type', seo.image.type || 'image/jpeg');
     upsertMeta('property', 'og:image:width', String(seo.image.width));
     upsertMeta('property', 'og:image:height', String(seo.image.height));
     upsertMeta('property', 'og:image:alt', seo.image.alt);
@@ -75,7 +77,7 @@ export function useDocumentSEO(pathname) {
 
     upsertMeta('name', 'twitter:card', 'summary_large_image');
     upsertMeta('name', 'twitter:title', seo.title);
-    upsertMeta('name', 'twitter:description', seo.description);
+    upsertMeta('name', 'twitter:description', socialDescription);
     upsertMeta('name', 'twitter:image', ogImageUrl);
     upsertMeta('name', 'twitter:image:alt', seo.image.alt);
 

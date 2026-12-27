@@ -24,6 +24,8 @@ function replaceTag(html, regex, replacement) {
 function applyRouteMetadata(baseHtml, route, siteUrl, isNoIndex) {
   const canonicalUrl = resolveAbsoluteUrl(route.path, siteUrl);
   const ogImageUrl = resolveAbsoluteUrl(route.image.path, siteUrl);
+  const socialDescription = route.socialDescription || route.description;
+  const imageType = route.image.type || 'image/jpeg';
   const robotsValue = isNoIndex ? 'noindex, nofollow' : 'index, follow';
   const jsonLd = JSON.stringify(buildStructuredData(route.path, siteUrl));
 
@@ -56,12 +58,17 @@ function applyRouteMetadata(baseHtml, route, siteUrl, isNoIndex) {
   html = replaceTag(
     html,
     /<meta\s+property="og:description"[\s\S]*?\/>/,
-    `<meta property="og:description" content="${escapeHtml(route.description)}" />`
+    `<meta property="og:description" content="${escapeHtml(socialDescription)}" />`
   );
   html = replaceTag(
     html,
     /<meta\s+property="og:image"\s+content="[^"]*"\s*\/>/,
     `<meta property="og:image" content="${escapeHtml(ogImageUrl)}" />`
+  );
+  html = replaceTag(
+    html,
+    /<meta\s+property="og:image:type"[\s\S]*?\/>/,
+    `<meta property="og:image:type" content="${imageType}" />`
   );
   html = replaceTag(
     html,
@@ -96,7 +103,7 @@ function applyRouteMetadata(baseHtml, route, siteUrl, isNoIndex) {
   html = replaceTag(
     html,
     /<meta\s+name="twitter:description"[\s\S]*?\/>/,
-    `<meta name="twitter:description" content="${escapeHtml(route.description)}" />`
+    `<meta name="twitter:description" content="${escapeHtml(socialDescription)}" />`
   );
   html = replaceTag(
     html,

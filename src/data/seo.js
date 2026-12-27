@@ -15,7 +15,7 @@ function getConfiguredSiteUrl() {
   } catch {
     // Ignore when process is unavailable
   }
-  return '';
+  return 'https://pixelsbyamar.in';
 }
 
 export const SITE_CONFIG = {
@@ -27,9 +27,10 @@ export const SITE_CONFIG = {
   locale: 'en_US',
   socials: PROFILE.socials.map((item) => item.url),
   defaultOgImage: {
-    path: '/assets/branding/og-image.png',
-    width: 1672,
-    height: 941,
+    path: '/assets/branding/og-image.jpg',
+    type: 'image/jpeg',
+    width: 1200,
+    height: 630,
     alt: 'Amarnath Anbalagan — UI/UX Designer & Portfolio',
   },
 };
@@ -40,6 +41,8 @@ export const ROUTE_SEO = {
     title: 'Amarnath Anbalagan — UI/UX Designer & Portfolio',
     description:
       'Explore the portfolio of Amarnath Anbalagan, a UI/UX designer creating thoughtful digital experiences through research, design and creative problem-solving.',
+    socialDescription:
+      'UI/UX designer crafting thoughtful digital experiences through research, design and creative problem-solving.',
     type: 'website',
     image: SITE_CONFIG.defaultOgImage,
     changefreq: 'monthly',
@@ -53,6 +56,7 @@ export const ROUTE_SEO = {
     type: 'article',
     image: {
       path: '/assets/projects/e-filing/cover.webp',
+      type: 'image/webp',
       width: 1920,
       height: 1131,
       alt: 'Income Tax e-Filing Portal UX Audit & Redesign cover preview',
@@ -69,6 +73,7 @@ export const ROUTE_SEO = {
     type: 'article',
     image: {
       path: '/assets/projects/infera/cover.webp',
+      type: 'image/webp',
       width: 1920,
       height: 1502,
       alt: 'Infera Smart Car Infotainment System cover preview',
@@ -85,6 +90,7 @@ export const ROUTE_SEO = {
     type: 'article',
     image: {
       path: '/assets/projects/redbus/cover.webp',
+      type: 'image/webp',
       width: 1616,
       height: 1264,
       alt: 'redBus Watch UI smartwatch companion cover preview',
