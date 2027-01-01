@@ -16,10 +16,10 @@ export const PROFILE = {
       label: 'Behance',
       url: 'https://www.behance.net/amarnatanbalag1',
     },
-    {
-      id: 'github',
-      label: 'GitHub',
-      url: 'https://github.com/Amarnath052003',
-    },
+    // {
+    //   id: 'github',
+    //   label: 'GitHub',
+    //   url: 'https://github.com/Amarnath052003',
+    // },
   ],
 };

@@ -22,7 +22,7 @@ export const TOOLS_DATA = {
     {
       title: 'Research & Collaboration',
       items: [
-        { name: 'FigJam', logoSrc: null, mark: 'Fj' },
+        { name: 'FigJam', logoSrc: '/assets/tools/figma.svg' },
         { name: 'Miro', logoSrc: '/assets/tools/miro.svg' },
       ],
     },
@@ -31,8 +31,8 @@ export const TOOLS_DATA = {
     {
       title: 'Visual & 3D Design',
       items: [
-        { name: 'Adobe Photoshop', logoSrc: null, mark: 'Ps' },
-        { name: 'Adobe Illustrator', logoSrc: null, mark: 'Ai' },
+        { name: 'Adobe Photoshop', logoSrc: '/assets/tools/photoshop.webp' },
+        { name: 'Adobe Illustrator', logoSrc: '/assets/tools/illustrator.svg' },
         { name: 'Canva', logoSrc: '/assets/tools/canva.svg' },
         { name: 'Blender', logoSrc: '/assets/tools/blender.svg' },
       ],
@@ -43,17 +43,16 @@ export const TOOLS_DATA = {
         { name: 'ChatGPT', logoSrc: '/assets/tools/chatgpt.svg' },
         { name: 'Claude', logoSrc: '/assets/tools/claude.svg' },
         { name: 'Google Gemini', logoSrc: '/assets/tools/gemini.svg' },
-        { name: 'Midjourney', logoSrc: null, mark: 'Mj' },
-        { name: 'Google Flow', logoSrc: null, mark: 'Fl' },
+        { name: 'Midjourney', logoSrc: '/assets/tools/midjourney.svg' },
       ],
     },
     {
       title: 'Development & Implementation',
       items: [
-        { name: 'Google Antigravity', logoSrc: null, mark: 'Ag' },
+        { name: 'Google Antigravity', logoSrc: '/assets/tools/antigravity.webp' },
         { name: 'HTML', logoSrc: '/assets/tools/html5.svg' },
-        { name: 'React', logoSrc: '/assets/tools/react.svg' },
-        { name: 'GitHub', logoSrc: '/assets/tools/github.svg' },
+        // { name: 'React', logoSrc: '/assets/tools/react.svg' },
+        // { name: 'GitHub', logoSrc: '/assets/tools/github.svg' },
       ],
     },
   ],
